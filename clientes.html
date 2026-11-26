@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clientes - Rewind Locadora</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/purecss@3.0.0/build/pure-min.css">
+    <link rel="stylesheet" href="styles.css" type="text/css">
+</head>
+
+<body data-pagina="clientes">
+    <header class="cabecalho">
+        <nav>
+            <a href="index.html" class="logo">
+                <svg width="34" height="26" viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect x="10" y="28" width="100" height="50" rx="4" fill="#ffffff" />
+                    <g transform="rotate(-8 10 25)">
+                        <rect x="10" y="10" width="100" height="16" rx="2" fill="#f2c94c" />
+                        <polygon points="18,10 28,10 20,26 10,26" fill="#1e3a5f" />
+                        <polygon points="40,10 50,10 42,26 32,26" fill="#1e3a5f" />
+                        <polygon points="62,10 72,10 64,26 54,26" fill="#1e3a5f" />
+                        <polygon points="84,10 94,10 86,26 76,26" fill="#1e3a5f" />
+                    </g>
+                </svg>
+                Rewind Locadora
+            </a>
+            <button type="button" class="botao_menu" onclick="alternarMenu()" aria-label="Abrir menu">&#9776;</button>
+            <div class="menu_cabecalho" id="menu_cabecalho">
+                <ul>
+                    <li class="opcoes"><a href="index.html" data-pagina="painel">Painel</a></li>
+                    <li class="opcoes"><a href="filmes.html" data-pagina="filmes">Filmes</a></li>
+                    <li class="opcoes"><a href="locacoes.html" data-pagina="locacoes">Locações/Vendas</a></li>
+                    <li class="opcoes"><a href="clientes.html" data-pagina="clientes">Clientes</a></li>
+                </ul>
+                <button type="button" id="botao_tema" class="botao_tema" onclick="alternarTema()">Modo Noturno</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="pagina">
+        <div class="topo_pagina">
+            <h1 class="titulo">Clientes</h1>
+            <a href="cliente_form.html" class="botao botao_primario">Cadastrar cliente</a>
+        </div>
+
+        <form class="pure-form container filtros filtros_2" onsubmit="return false;">
+            <div class="campo">
+                <label for="busca_cliente">Buscar por nome ou CPF</label>
+                <input type="text" id="busca_cliente" name="busca_cliente" placeholder="Digite para buscar">
+            </div>
+            <div class="campo">
+                <label for="filtro_situacao">Situação</label>
+                <select id="filtro_situacao" name="filtro_situacao">
+                    <option value="">Todos</option>
+                    <option>Em dia</option>
+                    <option>Atraso pendente</option>
+                </select>
+            </div>
+        </form>
+
+        <section class="container">
+            <div class="tabela_rolagem">
+                <table class="tabela">
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>CPF</th>
+                            <th>Nascimento</th>
+                            <th>E-mail</th>
+                            <th>Telefone</th>
+                            <th>Situação</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Ana Beatriz Souza</td>
+                            <td>123.456.789-00</td>
+                            <td>14/03/1995</td>
+                            <td>ana.souza@exemplo.com</td>
+                            <td>(47) 99999-1111</td>
+                            <td><span class="etiqueta etiqueta_verde">Em dia</span></td>
+                            <td><a href="cliente_form.html?editar=1" class="botao botao_secundario botao_pequeno">Editar</a></td>
+                        </tr>
+                        <tr>
+                            <td>Marcos Vinícius Rocha</td>
+                            <td>234.567.890-11</td>
+                            <td>02/08/1988</td>
+                            <td>marcos.rocha@exemplo.com</td>
+                            <td>(47) 99999-2222</td>
+                            <td><span class="etiqueta etiqueta_vermelha">Atraso pendente</span></td>
+                            <td><a href="cliente_form.html?editar=1" class="botao botao_secundario botao_pequeno">Editar</a></td>
+                        </tr>
+                        <tr>
+                            <td>Carlos Eduardo Lima</td>
+                            <td>345.678.901-22</td>
+                            <td>21/11/2000</td>
+                            <td>carlos.lima@exemplo.com</td>
+                            <td>(47) 99999-3333</td>
+                            <td><span class="etiqueta etiqueta_verde">Em dia</span></td>
+                            <td><a href="cliente_form.html?editar=1" class="botao botao_secundario botao_pequeno">Editar</a></td>
+                        </tr>
+                        <tr>
+                            <td>Juliana Costa</td>
+                            <td>456.789.012-33</td>
+                            <td>09/05/1992</td>
+                            <td>juliana.costa@exemplo.com</td>
+                            <td>(47) 99999-4444</td>
+                            <td><span class="etiqueta etiqueta_vermelha">Atraso pendente</span></td>
+                            <td><a href="cliente_form.html?editar=1" class="botao botao_secundario botao_pequeno">Editar</a></td>
+                        </tr>
+                        <tr>
+                            <td>Fernanda Ribeiro</td>
+                            <td>567.890.123-44</td>
+                            <td>30/01/1999</td>
+                            <td>fernanda.ribeiro@exemplo.com</td>
+                            <td>(47) 99999-5555</td>
+                            <td><span class="etiqueta etiqueta_verde">Em dia</span></td>
+                            <td><a href="cliente_form.html?editar=1" class="botao botao_secundario botao_pequeno">Editar</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+
+    <footer class="rodape">
+        <p>&copy; <span id="ano"></span> Rewind Locadora. Sistema interno de gerenciamento.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

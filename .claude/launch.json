@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "locadora",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "C:\\Users\\GABRIE~1\\AppData\\Local\\Temp\\claude\\681197e2ab510bcf\\58852f84-3dbf-4615-915f-9f29b2e64e49\\scratchpad\\servidor.ps1", "-Raiz", "C:\\Users\\Gabriel Gomes\\W&S IUL Dropbox\\Gabriel Motosima\\Documents\\Códigos\\web\\projeto"],
+      "port": 8765
+    }
+  ]
+}

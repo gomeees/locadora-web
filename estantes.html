@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estantes - Rewind Locadora</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/purecss@3.0.0/build/pure-min.css">
+    <link rel="stylesheet" href="styles.css" type="text/css">
+</head>
+
+<body data-pagina="filmes">
+    <header class="cabecalho">
+        <nav>
+            <a href="index.html" class="logo">
+                <svg width="34" height="26" viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect x="10" y="28" width="100" height="50" rx="4" fill="#ffffff" />
+                    <g transform="rotate(-8 10 25)">
+                        <rect x="10" y="10" width="100" height="16" rx="2" fill="#f2c94c" />
+                        <polygon points="18,10 28,10 20,26 10,26" fill="#1e3a5f" />
+                        <polygon points="40,10 50,10 42,26 32,26" fill="#1e3a5f" />
+                        <polygon points="62,10 72,10 64,26 54,26" fill="#1e3a5f" />
+                        <polygon points="84,10 94,10 86,26 76,26" fill="#1e3a5f" />
+                    </g>
+                </svg>
+                Rewind Locadora
+            </a>
+            <button type="button" class="botao_menu" onclick="alternarMenu()" aria-label="Abrir menu">&#9776;</button>
+            <div class="menu_cabecalho" id="menu_cabecalho">
+                <ul>
+                    <li class="opcoes"><a href="index.html" data-pagina="painel">Painel</a></li>
+                    <li class="opcoes"><a href="filmes.html" data-pagina="filmes">Filmes</a></li>
+                    <li class="opcoes"><a href="locacoes.html" data-pagina="locacoes">Locações/Vendas</a></li>
+                    <li class="opcoes"><a href="clientes.html" data-pagina="clientes">Clientes</a></li>
+                </ul>
+                <button type="button" id="botao_tema" class="botao_tema" onclick="alternarTema()">Modo Noturno</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="pagina">
+        <a href="filmes.html" class="voltar">&larr; Voltar para filmes</a>
+        <div class="topo_pagina">
+            <div>
+                <h1 class="titulo">Estantes</h1>
+                <p class="subtitulo">Locais físicos da loja onde os exemplares ficam guardados.</p>
+            </div>
+            <button type="button" class="botao botao_primario" onclick="abrirJanela('janela_estante')">Cadastrar estante</button>
+        </div>
+
+        <section class="container">
+            <div class="tabela_rolagem">
+                <table class="tabela">
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Setor</th>
+                            <th>Exemplares</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>A1</strong></td>
+                            <td>Terror</td>
+                            <td>14</td>
+                            <td class="acoes">
+                                <button type="button" class="botao botao_secundario botao_pequeno" onclick="abrirJanela('janela_estante')">Editar</button>
+                                <button type="button" class="botao botao_perigo botao_pequeno">Remover</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>A2</strong></td>
+                            <td>Terror</td>
+                            <td>9</td>
+                            <td class="acoes">
+                                <button type="button" class="botao botao_secundario botao_pequeno" onclick="abrirJanela('janela_estante')">Editar</button>
+                                <button type="button" class="botao botao_perigo botao_pequeno">Remover</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>B1</strong></td>
+                            <td>Ficção científica</td>
+                            <td>11</td>
+                            <td class="acoes">
+                                <button type="button" class="botao botao_secundario botao_pequeno" onclick="abrirJanela('janela_estante')">Editar</button>
+                                <button type="button" class="botao botao_perigo botao_pequeno">Remover</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>C1</strong></td>
+                            <td>Clássicos</td>
+                            <td>7</td>
+                            <td class="acoes">
+                                <button type="button" class="botao botao_secundario botao_pequeno" onclick="abrirJanela('janela_estante')">Editar</button>
+                                <button type="button" class="botao botao_perigo botao_pequeno">Remover</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Janela: cadastrar / editar estante -->
+    <div class="janela_fundo" id="janela_estante">
+        <div class="janela">
+            <div class="janela_topo">
+                <h2 class="titulo_secundario">Estante</h2>
+                <button type="button" class="botao_fechar" onclick="fecharJanela('janela_estante')" aria-label="Fechar">&times;</button>
+            </div>
+            <form class="pure-form">
+                <div class="linha_campos">
+                    <div class="campo">
+                        <label for="codigo">Código <span class="obrigatorio">*</span></label>
+                        <input type="text" id="codigo" name="codigo" maxlength="10" placeholder="Ex.: A1">
+                        <span class="dica_campo">Deve ser único.</span>
+                    </div>
+                    <div class="campo">
+                        <label for="setor">Setor <span class="obrigatorio">*</span></label>
+                        <input type="text" id="setor" name="setor" maxlength="50" placeholder="Ex.: Terror">
+                    </div>
+                </div>
+                <div class="acoes_formulario">
+                    <button type="submit" class="botao botao_primario">Salvar</button>
+                    <button type="button" class="botao botao_secundario" onclick="fecharJanela('janela_estante')">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <footer class="rodape">
+        <p>&copy; <span id="ano"></span> Rewind Locadora. Sistema interno de gerenciamento.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

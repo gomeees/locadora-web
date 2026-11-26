@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Locações e vendas - Rewind Locadora</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/purecss@3.0.0/build/pure-min.css">
+    <link rel="stylesheet" href="styles.css" type="text/css">
+</head>
+
+<body data-pagina="locacoes">
+    <header class="cabecalho">
+        <nav>
+            <a href="index.html" class="logo">
+                <svg width="34" height="26" viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect x="10" y="28" width="100" height="50" rx="4" fill="#ffffff" />
+                    <g transform="rotate(-8 10 25)">
+                        <rect x="10" y="10" width="100" height="16" rx="2" fill="#f2c94c" />
+                        <polygon points="18,10 28,10 20,26 10,26" fill="#1e3a5f" />
+                        <polygon points="40,10 50,10 42,26 32,26" fill="#1e3a5f" />
+                        <polygon points="62,10 72,10 64,26 54,26" fill="#1e3a5f" />
+                        <polygon points="84,10 94,10 86,26 76,26" fill="#1e3a5f" />
+                    </g>
+                </svg>
+                Rewind Locadora
+            </a>
+            <button type="button" class="botao_menu" onclick="alternarMenu()" aria-label="Abrir menu">&#9776;</button>
+            <div class="menu_cabecalho" id="menu_cabecalho">
+                <ul>
+                    <li class="opcoes"><a href="index.html" data-pagina="painel">Painel</a></li>
+                    <li class="opcoes"><a href="filmes.html" data-pagina="filmes">Filmes</a></li>
+                    <li class="opcoes"><a href="locacoes.html" data-pagina="locacoes">Locações/Vendas</a></li>
+                    <li class="opcoes"><a href="clientes.html" data-pagina="clientes">Clientes</a></li>
+                </ul>
+                <button type="button" id="botao_tema" class="botao_tema" onclick="alternarTema()">Modo Noturno</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="pagina">
+        <div class="topo_pagina">
+            <h1 class="titulo">Locações e vendas</h1>
+            <div class="grupo_botoes">
+                <a href="nova_operacao.html" class="botao botao_primario">Nova Locação/Venda</a>
+                <a href="devolucao.html" class="botao botao_secundario">Registrar devolução</a>
+            </div>
+        </div>
+
+        <section class="container">
+            <div class="cabecalho_container">
+                <h2 class="titulo_secundario">Histórico</h2>
+            </div>
+            <div class="tabela_rolagem">
+                <table class="tabela">
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Tipo</th>
+                            <th>Exemplar</th>
+                            <th>Cliente</th>
+                            <th>Valor</th>
+                            <th>Pagamento</th>
+                            <th>Situação</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>25/11/2026</td>
+                            <td>Locação</td>
+                            <td>O Enigma de Outro Mundo · 002</td>
+                            <td>Ana Beatriz Souza</td>
+                            <td>R$ 30,00</td>
+                            <td>Pix</td>
+                            <td><span class="etiqueta etiqueta_azul">Em aberto</span></td>
+                        </tr>
+                        <tr>
+                            <td>24/11/2026</td>
+                            <td>Venda</td>
+                            <td>O Enigma de Outro Mundo · 003</td>
+                            <td class="texto_suave">—</td>
+                            <td>R$ 39,90</td>
+                            <td>Cartão de crédito</td>
+                            <td><span class="etiqueta etiqueta_verde">Pago</span></td>
+                        </tr>
+                        <tr>
+                            <td>18/11/2026</td>
+                            <td>Locação</td>
+                            <td>Les yeux sans visage · 001</td>
+                            <td>Marcos Vinícius Rocha</td>
+                            <td>R$ 21,00</td>
+                            <td class="texto_suave">—</td>
+                            <td><span class="etiqueta etiqueta_vermelha">Em atraso</span></td>
+                        </tr>
+                        <tr>
+                            <td>15/11/2026</td>
+                            <td>Locação</td>
+                            <td>[REC] · 004</td>
+                            <td>Fernanda Ribeiro</td>
+                            <td>R$ 15,00</td>
+                            <td>Dinheiro</td>
+                            <td><span class="etiqueta etiqueta_verde">Pago</span></td>
+                        </tr>
+                        <tr>
+                            <td>12/11/2026</td>
+                            <td>Venda</td>
+                            <td>Suspiria · 002</td>
+                            <td>Carlos Eduardo Lima</td>
+                            <td>R$ 49,90</td>
+                            <td>Cartão de débito</td>
+                            <td><span class="etiqueta etiqueta_verde">Pago</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+
+    <footer class="rodape">
+        <p>&copy; <span id="ano"></span> Rewind Locadora. Sistema interno de gerenciamento.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

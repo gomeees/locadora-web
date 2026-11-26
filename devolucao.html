@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar devolução - Rewind Locadora</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/purecss@3.0.0/build/pure-min.css">
+    <link rel="stylesheet" href="styles.css" type="text/css">
+</head>
+
+<body data-pagina="locacoes">
+    <header class="cabecalho">
+        <nav>
+            <a href="index.html" class="logo">
+                <svg width="34" height="26" viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect x="10" y="28" width="100" height="50" rx="4" fill="#ffffff" />
+                    <g transform="rotate(-8 10 25)">
+                        <rect x="10" y="10" width="100" height="16" rx="2" fill="#f2c94c" />
+                        <polygon points="18,10 28,10 20,26 10,26" fill="#1e3a5f" />
+                        <polygon points="40,10 50,10 42,26 32,26" fill="#1e3a5f" />
+                        <polygon points="62,10 72,10 64,26 54,26" fill="#1e3a5f" />
+                        <polygon points="84,10 94,10 86,26 76,26" fill="#1e3a5f" />
+                    </g>
+                </svg>
+                Rewind Locadora
+            </a>
+            <button type="button" class="botao_menu" onclick="alternarMenu()" aria-label="Abrir menu">&#9776;</button>
+            <div class="menu_cabecalho" id="menu_cabecalho">
+                <ul>
+                    <li class="opcoes"><a href="index.html" data-pagina="painel">Painel</a></li>
+                    <li class="opcoes"><a href="filmes.html" data-pagina="filmes">Filmes</a></li>
+                    <li class="opcoes"><a href="locacoes.html" data-pagina="locacoes">Locações/Vendas</a></li>
+                    <li class="opcoes"><a href="clientes.html" data-pagina="clientes">Clientes</a></li>
+                </ul>
+                <button type="button" id="botao_tema" class="botao_tema" onclick="alternarTema()">Modo Noturno</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="pagina">
+        <a href="locacoes.html" class="voltar">&larr; Voltar para locações e vendas</a>
+        <div class="topo_pagina">
+            <h1 class="titulo">Registrar devolução</h1>
+        </div>
+
+        <div class="grade_formulario">
+            <form class="pure-form container">
+                <div class="campo">
+                    <label for="locacao_id">Locação em aberto</label>
+                    <select id="locacao_id" name="locacao_id">
+                        <option value="">Selecione a locação</option>
+                        <option>O Enigma de Outro Mundo · 002 — Ana Beatriz Souza</option>
+                        <option>Les yeux sans visage · 001 — Marcos Vinícius Rocha</option>
+                        <option>Mangue Negro · 001 — Carlos Eduardo Lima</option>
+                    </select>
+                </div>
+                <div class="campo">
+                    <label for="data_devolucao">Data da devolução</label>
+                    <input type="date" id="data_devolucao" name="data_devolucao">
+                </div>
+                <div class="campo">
+                    <label for="forma_pagamento">Forma de pagamento</label>
+                    <select id="forma_pagamento" name="forma_pagamento">
+                        <option value="">Selecione</option>
+                        <option>Dinheiro</option>
+                        <option>Pix</option>
+                        <option>Cartão de débito</option>
+                        <option>Cartão de crédito</option>
+                    </select>
+                </div>
+                <div class="campo">
+                    <label class="opcao_checkbox"><input type="checkbox" name="pago"> Pagamento recebido</label>
+                </div>
+                <div class="acoes_formulario">
+                    <button type="submit" class="botao botao_primario">Confirmar devolução</button>
+                    <a href="locacoes.html" class="botao botao_secundario">Cancelar</a>
+                </div>
+            </form>
+
+            <section class="container">
+                <h2 class="titulo_secundario">Dados da locação</h2>
+                <ul class="resumo">
+                    <li><span>Cliente</span><span>Marcos Vinícius Rocha</span></li>
+                    <li><span>Exemplar</span><span>Les yeux sans visage · 001</span></li>
+                    <li><span>Retirada</span><span>18/11/2026</span></li>
+                    <li><span>Devolução prevista</span><span>21/11/2026</span></li>
+                    <li><span>Valor da locação</span><span>R$ 21,00</span></li>
+                    <li><span>Multa por atraso</span><span class="etiqueta etiqueta_vermelha">R$ 10,00</span></li>
+                    <li class="resumo_total"><span>Total a pagar</span><span>R$ 31,00</span></li>
+                </ul>
+            </section>
+        </div>
+    </main>
+
+
+    <footer class="rodape">
+        <p>&copy; <span id="ano"></span> Rewind Locadora. Sistema interno de gerenciamento.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

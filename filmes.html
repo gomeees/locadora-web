@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filmes - Rewind Locadora</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/purecss@3.0.0/build/pure-min.css">
+    <link rel="stylesheet" href="styles.css" type="text/css">
+</head>
+
+<body data-pagina="filmes">
+    <header class="cabecalho">
+        <nav>
+            <a href="index.html" class="logo">
+                <svg width="34" height="26" viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect x="10" y="28" width="100" height="50" rx="4" fill="#ffffff" />
+                    <g transform="rotate(-8 10 25)">
+                        <rect x="10" y="10" width="100" height="16" rx="2" fill="#f2c94c" />
+                        <polygon points="18,10 28,10 20,26 10,26" fill="#1e3a5f" />
+                        <polygon points="40,10 50,10 42,26 32,26" fill="#1e3a5f" />
+                        <polygon points="62,10 72,10 64,26 54,26" fill="#1e3a5f" />
+                        <polygon points="84,10 94,10 86,26 76,26" fill="#1e3a5f" />
+                    </g>
+                </svg>
+                Rewind Locadora
+            </a>
+            <button type="button" class="botao_menu" onclick="alternarMenu()" aria-label="Abrir menu">&#9776;</button>
+            <div class="menu_cabecalho" id="menu_cabecalho">
+                <ul>
+                    <li class="opcoes"><a href="index.html" data-pagina="painel">Painel</a></li>
+                    <li class="opcoes"><a href="filmes.html" data-pagina="filmes">Filmes</a></li>
+                    <li class="opcoes"><a href="locacoes.html" data-pagina="locacoes">Locações/Vendas</a></li>
+                    <li class="opcoes"><a href="clientes.html" data-pagina="clientes">Clientes</a></li>
+                </ul>
+                <button type="button" id="botao_tema" class="botao_tema" onclick="alternarTema()">Modo Noturno</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="pagina">
+        <div class="topo_pagina">
+            <h1 class="titulo">Filmes</h1>
+            <div class="grupo_botoes">
+                <a href="estantes.html" class="botao botao_secundario">Gerenciar estantes</a>
+                <a href="filme_form.html" class="botao botao_primario">Cadastrar filme</a>
+            </div>
+        </div>
+
+        <form class="pure-form container filtros" onsubmit="return false;">
+            <div class="campo">
+                <label for="busca_titulo">Buscar por título</label>
+                <input type="text" id="busca_titulo" name="busca_titulo" placeholder="Digite o título">
+            </div>
+            <div class="campo">
+                <label for="filtro_genero">Gênero</label>
+                <select id="filtro_genero" name="filtro_genero">
+                    <option value="">Todos</option>
+                    <option>Terror</option>
+                    <option>Suspense</option>
+                    <option>Ficção científica</option>
+                    <option>Drama</option>
+                    <option>Comédia</option>
+                </select>
+            </div>
+            <div class="campo">
+                <label for="filtro_classificacao">Classificação indicativa</label>
+                <select id="filtro_classificacao" name="filtro_classificacao">
+                    <option value="">Todas</option>
+                    <option>L</option>
+                    <option>10</option>
+                    <option>12</option>
+                    <option>14</option>
+                    <option>16</option>
+                    <option>18</option>
+                </select>
+            </div>
+        </form>
+
+        <section class="grade_filmes">
+            <article class="card_filme">
+                <div class="poster">[Pôster]</div>
+                <h3>O Enigma de Outro Mundo</h3>
+                <p class="info_filme">1982 · Terror · 18</p>
+                <div class="rodape_card">
+                    <span class="etiqueta etiqueta_verde">3 disponíveis</span>
+                    <a href="filme_detalhes.html" class="botao botao_secundario botao_pequeno">Detalhes</a>
+                </div>
+            </article>
+            <article class="card_filme">
+                <div class="poster">[Pôster]</div>
+                <h3>Mangue Negro</h3>
+                <p class="info_filme">2008 · Terror · 18</p>
+                <div class="rodape_card">
+                    <span class="etiqueta etiqueta_verde">1 disponível</span>
+                    <a href="filme_detalhes.html" class="botao botao_secundario botao_pequeno">Detalhes</a>
+                </div>
+            </article>
+            <article class="card_filme">
+                <div class="poster">[Pôster]</div>
+                <h3>[REC]</h3>
+                <p class="info_filme">2007 · Terror · 16</p>
+                <div class="rodape_card">
+                    <span class="etiqueta etiqueta_verde">2 disponíveis</span>
+                    <a href="filme_detalhes.html" class="botao botao_secundario botao_pequeno">Detalhes</a>
+                </div>
+            </article>
+            <article class="card_filme">
+                <div class="poster">[Pôster]</div>
+                <h3>Les yeux sans visage</h3>
+                <p class="info_filme">1960 · Suspense · 14</p>
+                <div class="rodape_card">
+                    <span class="etiqueta etiqueta_vermelha">0 disponíveis</span>
+                    <a href="filme_detalhes.html" class="botao botao_secundario botao_pequeno">Detalhes</a>
+                </div>
+            </article>
+            <article class="card_filme">
+                <div class="poster">[Pôster]</div>
+                <h3>O Bebê de Rosemary</h3>
+                <p class="info_filme">1968 · Terror · 16</p>
+                <div class="rodape_card">
+                    <span class="etiqueta etiqueta_verde">2 disponíveis</span>
+                    <a href="filme_detalhes.html" class="botao botao_secundario botao_pequeno">Detalhes</a>
+                </div>
+            </article>
+            <article class="card_filme">
+                <div class="poster">[Pôster]</div>
+                <h3>Suspiria</h3>
+                <p class="info_filme">1977 · Terror · 18</p>
+                <div class="rodape_card">
+                    <span class="etiqueta etiqueta_verde">1 disponível</span>
+                    <a href="filme_detalhes.html" class="botao botao_secundario botao_pequeno">Detalhes</a>
+                </div>
+            </article>
+            <article class="card_filme">
+                <div class="poster">[Pôster]</div>
+                <h3>O Iluminado</h3>
+                <p class="info_filme">1980 · Terror · 16</p>
+                <div class="rodape_card">
+                    <span class="etiqueta etiqueta_verde">4 disponíveis</span>
+                    <a href="filme_detalhes.html" class="botao botao_secundario botao_pequeno">Detalhes</a>
+                </div>
+            </article>
+            <article class="card_filme">
+                <div class="poster">[Pôster]</div>
+                <h3>Alien, o Oitavo Passageiro</h3>
+                <p class="info_filme">1979 · Ficção científica · 14</p>
+                <div class="rodape_card">
+                    <span class="etiqueta etiqueta_verde">2 disponíveis</span>
+                    <a href="filme_detalhes.html" class="botao botao_secundario botao_pequeno">Detalhes</a>
+                </div>
+            </article>
+        </section>
+    </main>
+
+
+    <footer class="rodape">
+        <p>&copy; <span id="ano"></span> Rewind Locadora. Sistema interno de gerenciamento.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
