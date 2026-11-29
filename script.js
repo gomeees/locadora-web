@@ -68,4 +68,25 @@ document.querySelectorAll('input[name="tipo_operacao"]').forEach(function (radio
 // 6. Ano dinâmico no rodapé
 document.getElementById("ano").textContent = new Date().getFullYear();
 
+function reais(valor) {
+    return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+}
+
+function atualizarResumo() {
+    const exemplar = document.getElementById("exemplar_id").selectedOptions[0];
+    const diaria = Number(exemplar.dataset.diaria || 0);
+    const preco = Number(exemplar.dataset.preco || 0);
+    const dias = Number(document.getElementById("qtd_dias").value);
+    const ehLocacao = document.querySelector('input[name="tipo_operacao"]:checked').value === "locacao";
+
+    const devolucao = new Date();
+    devolucao.setDate(devolucao.getDate() + dias);
+
+    document.getElementById("resumo_diaria").textContent = reais(diaria);
+    document.getElementById("resumo_dias").textContent = dias;
+    document.getElementById("resumo_devolucao").textContent = devolucao.toLocaleDateString("pt-BR");
+    document.getElementById("resumo_preco").textContent = reais(preco);
+    document.getElementById("resumo_total").textContent = reais(ehLocacao ? diaria * dias : preco);
+}
+
 marcarMenuAtivo();
