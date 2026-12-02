@@ -3,22 +3,35 @@
     require_once("consultas_filmes.php");
 
     $id = $_GET["id"] ?? 0;
+    $erro = "";
+    $filme = null;
 
     if ($_SERVER["REQUEST_METHOD"] == "POST") {
-        if ($id) {
-            editarFilme($conexao, $id, $_POST);
-        } else {
-            inserirFilme($conexao, $_POST);
+        if (trim($_POST["titulo"]) == "") {
+            $erro = "Informe o título.";
+        } elseif ($_POST["imagem_url"] != "" && !filter_var($_POST["imagem_url"], FILTER_VALIDATE_URL)) {
+            $erro = "O link do pôster é inválido.";
         }
-        header("Location: filmes.php");
-        exit;
+
+        if ($erro == "") {
+            if ($id) {
+                editarFilme($conexao, $id, $_POST);
+            } else {
+                inserirFilme($conexao, $_POST);
+            }
+            header("Location: filmes.php");
+            exit;
+        }
+        $filme = $_POST;
     }
 
-    if ($id) {
-        $filme = buscarFilme($conexao, $id);
-    } else {
-        $filme = ["titulo" => "", "ano" => "", "duracao_min" => "", "diretor" => "", "pais" => "",
-                  "genero" => "", "classificacao" => "", "sinopse" => "", "imagem_url" => ""];
+    if (!$filme) {
+        if ($id) {
+            $filme = buscarFilme($conexao, $id);
+        } else {
+            $filme = ["titulo" => "", "ano" => "", "duracao_min" => "", "diretor" => "", "pais" => "",
+                    "genero" => "", "classificacao" => "", "sinopse" => "", "imagem_url" => ""];
+        }
     }
 
     $pagina = "filmes";
@@ -32,6 +45,10 @@
                 <p class="subtitulo">Campos marcados com <span style="color: var(--cor_vermelho);">*</span> são obrigatórios.</p>
             </div>
         </div>
+
+        <?php if ($erro != "") { ?>
+            <div class="alerta alerta_erro" style="margin-bottom: 18px;"><?= e($erro) ?></div>
+        <?php } ?>
 
         <form class="pure-form" method="post">
             <div class="grade_formulario">

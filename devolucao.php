@@ -4,7 +4,9 @@
 
     if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $locacao = buscarLocacao($conexao, $_POST["locacao_id"]);
-        registrarDevolucao($conexao, $locacao, $_POST["forma_pagamento"]);
+        if ($locacao && $locacao["data_devolucao"] === null) {
+            registrarDevolucao($conexao, $locacao, $_POST["forma_pagamento"]);
+        }
         header("Location: locacoes.php");
         exit;
     }

@@ -10,13 +10,18 @@
     if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $cliente_id = $_POST["cliente_id"];
         $exemplar_id = $_POST["exemplar_id"];
+        $exemplar = buscarExemplar($conexao, $exemplar_id);
 
-        if ($_POST["tipo_operacao"] == "venda") {
+        if (!$exemplar || $exemplar["status"] != "Disponível") {
+            $erro = "Este exemplar não está disponível.";
+        } elseif ($_POST["tipo_operacao"] == "venda") {
             registrarVenda($conexao, $cliente_id ?: null, $exemplar_id, $_POST["forma_pagamento"]);
         } elseif ($cliente_id == "") {
             $erro = "Selecione o cliente da locação.";
         } elseif (clienteTemAtraso($conexao, $cliente_id)) {
             $erro = "Este cliente tem devolução em atraso e não pode fazer novas locações.";
+        } elseif ((int) $_POST["qtd_dias"] < 1) {
+            $erro = "Informe pelo menos 1 dia de locação.";
         } else {
             registrarLocacao($conexao, $cliente_id, $exemplar_id, $_POST["qtd_dias"]);
         }
