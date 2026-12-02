@@ -32,6 +32,7 @@
                     <li class="opcoes"><a href="filmes.php" data-pagina="filmes">Filmes</a></li>
                     <li class="opcoes"><a href="locacoes.php" data-pagina="locacoes">Locações/Vendas</a></li>
                     <li class="opcoes"><a href="clientes.php" data-pagina="clientes">Clientes</a></li>
+                    <li class="opcoes"><a href="catalogo.php" data-pagina="catalogo">Catálogo</a></li>
                 </ul>
                 <button type="button" id="botao_tema" class="botao_tema" onclick="alternarTema()">Modo Noturno</button>
             </div>
