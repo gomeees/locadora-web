@@ -54,4 +54,10 @@
     function deletarExemplar($conexao, $id) {
         mysqli_execute_query($conexao, "DELETE FROM exemplares WHERE id_exemplar = ?", [$id]);
     }
+
+    function filmeTemExemplarAlugado($conexao, $filme_id) {
+        $sql = "SELECT COUNT(*) AS total FROM exemplares WHERE filme_id = ? AND status = 'Alugado'";
+        $resultado = mysqli_execute_query($conexao, $sql, [$filme_id]);
+        return mysqli_fetch_assoc($resultado)["total"] > 0;
+    }
 ?>

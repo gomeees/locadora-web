@@ -5,15 +5,25 @@
     require_once("consultas_estantes.php");
 
     $id = $_GET["id"];
+    $erro = "";
 
     if ($_SERVER["REQUEST_METHOD"] == "POST") {
         if ($_POST["acao"] == "remover_filme") {
-            deletarFilme($conexao, $id);
-            header("Location: filmes.php");
-            exit;
+            if (filmeTemExemplarAlugado($conexao, $id)) {
+                $erro = "Não é possível remover o filme: há exemplar alugado.";
+            } else {
+                deletarFilme($conexao, $id);
+                header("Location: filmes.php");
+                exit;
+            }
         }
         if ($_POST["acao"] == "remover_exemplar") {
-            deletarExemplar($conexao, $_POST["id_exemplar"]);
+            $exemplar = buscarExemplar($conexao, $_POST["id_exemplar"]);
+            if ($exemplar && $exemplar["status"] == "Alugado") {
+                $erro = "Não é possível remover um exemplar alugado.";
+            } else {
+                deletarExemplar($conexao, $_POST["id_exemplar"]);
+            }
         }
         if ($_POST["acao"] == "salvar_exemplar") {
             if ($_POST["id_exemplar"]) {
@@ -22,8 +32,10 @@
                 inserirExemplar($conexao, $id, $_POST);
             }
         }
-        header("Location: filme_detalhes.php?id=$id");
-        exit;
+        if ($erro == "") {
+            header("Location: filme_detalhes.php?id=$id");
+            exit;
+        }
     }
 
     $janela_aberta = isset($_GET["exemplar"]);
@@ -48,6 +60,10 @@
                 <button type="button" class="botao botao_perigo" onclick="abrirJanela('janela_remover')">Remover filme</button>
             </div>
         </div>
+                
+        <?php if ($erro != "") { ?>
+            <div class="alerta alerta_erro" style="margin-bottom: 18px;"><?= e($erro) ?></div>
+        <?php } ?>
 
         <section class="container detalhes_filme">
             <div class="poster">
